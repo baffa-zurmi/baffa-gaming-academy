@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07101f">
+<meta name="robots" content="noindex">
+<title>Student Dashboard — BAFFA GAMING AND ACADEMY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body class="is-locked">
+
+<!-- Shown until Firebase confirms a signed-in student. -->
+<div id="gate" class="gate" role="status" aria-live="polite">
+ <div class="gate-mark">🎮</div>
+ <p id="gateText">Verifying your session…</p>
+</div>
+
+<div id="app" class="app" hidden>
+ <header class="topbar">
+ <a class="brand" href="#top" aria-label="BAFFA Gaming and Academy dashboard">
+ <span class="brand-icon">🎮</span>
+ <span class="brand-text">BAFFA <b>ACADEMY</b></span>
+ </a>
+ <nav class="nav" aria-label="Dashboard sections">
+ <a href="#lessons">Lessons</a>
+ <a href="#games">Games</a>
+ <a href="#achievements">Achievements</a>
+ <a href="#profile">Profile</a>
+ <a href="#comments">Comments</a>
+ </nav>
+ <div class="me">
+ <span class="avatar" id="topAvatar" aria-hidden="true">S</span>
+ <button class="btn ghost small" id="signOutTop" type="button">Log out</button>
+ </div>
+ </header>
+
+ <main id="top">
+ <!-- Hero -->
+ <section class="hero">
+ <div class="hero-copy">
+ <p class="eyebrow">Student Dashboard</p>
+ <h1>Welcome back, <span id="heroName" class="grad">Student</span>.</h1>
+ <p class="lede">Pick up a free lesson, beat your best score, and unlock new badges. Every step earns XP.</p>
+ <div class="hero-actions">
+ <a class="btn primary" href="#lessons">Start learning</a>
+ <a class="btn ghost" href="#games">Play a game</a>
+ </div>
+ </div>
+ <aside class="level-card" aria-label="Your level">
+ <div class="ring" id="levelRing" style="--p:0">
+ <div class="ring-inner">
+ <span class="ring-label">Level</span>
+ <span class="ring-value" id="levelValue">1</span>
+ </div>
+ </div>
+ <p class="xp"><b id="xpValue">0</b> XP · <span id="xpNext">250 XP to next level</span></p>
+ <dl class="stats">
+ <div><dt>Lessons</dt><dd id="statLessons">0/6</dd></div>
+ <div><dt>Games played</dt><dd id="statGames">0</dd></div>
+ <div><dt>Badges</dt><dd id="statBadges">0</dd></div>
+ </dl>
+ </aside>
+ </section>
+
+ <div id="syncNotice" class="notice" hidden></div>
+
+ <!-- Free Lessons -->
+ <section id="lessons" class="block">
+ <div class="block-head">
+ <span class="num">01</span>
+ <div>
+ <h2>Free Lessons</h2>
+ <p>Short, focused lessons. Pass the quick check at the end to complete each one.</p>
+ </div>
+ </div>
+ <div class="lesson-grid" id="lessonGrid"></div>
+ </section>
+
+ <!-- Online Games -->
+ <section id="games" class="block">
+ <div class="block-head">
+ <span class="num">02</span>
+ <div>
+ <h2>Online Games</h2>
+ <p>Choose Educational Games to learn while playing, or Non-Educational Games for racing, sports, adventure and arcade fun. Your best scores are saved.</p>
+ </div>
+ </div>
+ <div class="game-grid" id="gameGrid"></div>
+ </section>
+
+ <!-- Achievements -->
+ <section id="achievements" class="block">
+ <div class="block-head">
+ <span class="num">03</span>
+ <div>
+ <h2>Achievements</h2>
+ <p><span id="badgeSummary">0 of 0</span> badges unlocked.</p>
+ </div>
+ </div>
+ <div class="badge-grid" id="badgeGrid"></div>
+ </section>
+
+ <div class="split">
+ <!-- My Profile -->
+ <section id="profile" class="block">
+ <div class="block-head">
+ <span class="num">04</span>
+ <div><h2>My Profile</h2><p>Your Firebase student account.</p></div>
+ </div>
+ <div class="card profile">
+ <div class="profile-top">
+ <span class="avatar big" id="profileAvatar" aria-hidden="true">S</span>
+ <div>
+ <h3 id="profileName">Student</h3>
+ <p class="muted" id="profileEmail"></p>
+ </div>
+ </div>
+ <dl class="facts">
+ <div><dt>Member since</dt><dd id="profileSince">—</dd></div>
+ <div><dt>Last sign-in</dt><dd id="profileLast">—</dd></div>
+ <div><dt>Email</dt><dd id="profileVerified">—</dd></div>
+ </dl>
+ <form id="nameForm" class="inline-form">
+ <label for="nameInput">Display name</label>
+ <div class="row">
+ <input id="nameInput" maxlength="60" autocomplete="name" required>
+ <button class="btn primary small" type="submit">Save</button>
+ </div>
+ </form>
+ <div class="profile-actions">
+ <button class="btn ghost small" id="verifyBtn" type="button" hidden>Send verification email</button>
+ <button class="btn ghost small" id="resetBtn" type="button">Send password reset email</button>
+ <button class="btn danger small" id="signOutProfile" type="button">Log out</button>
+ </div>
+ <p class="form-msg" id="profileMsg" role="status" aria-live="polite"></p>
+ </div>
+ </section>
+
+ <!-- Student Comments -->
+ <section id="comments" class="block">
+ <div class="block-head">
+ <span class="num">05</span>
+ <div><h2>Student Comments</h2><p>Share tips, questions and wins with other students.</p></div>
+ </div>
+ <div class="card">
+ <form id="commentForm" class="comment-form">
+ <label for="commentInput" class="sr-only">Write a comment</label>
+ <textarea id="commentInput" rows="3" maxlength="500" placeholder="Say something kind and helpful…" required></textarea>
+ <div class="row between">
+ <span class="muted small" id="commentCount">0 / 500</span>
+ <button class="btn primary small" type="submit">Post comment</button>
+ </div>
+ <p class="form-msg" id="commentMsg" role="status" aria-live="polite"></p>
+ </form>
+ <ul class="comment-list" id="commentList" aria-live="polite">
+ <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
+ </ul>
+ </div>
+ </section>
+ </div>
+ </main>
+
+ <footer class="foot">
+ <span>🎮 BAFFA GAMING AND ACADEMY</span>
+ <span>Learn • Play • Grow</span>
+ </footer>
+</div>
+
+<!-- Lesson / game dialog -->
+<dialog id="modal" class="modal" aria-labelledby="modalTitle">
+ <div class="modal-head">
+ <h3 id="modalTitle"></h3>
+ <button class="icon-btn" id="modalClose" type="button" aria-label="Close">✕</button>
+ </div>
+ <div id="modalBody" class="modal-body"></div>
+</dialog>
+
+<script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

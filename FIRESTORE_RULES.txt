@@ -1,0 +1,27 @@
+BAFFA GAMING AND ACADEMY — Firebase Firestore Rules
+
+In Firebase Console > Firestore Database > Rules, replace the rules with the following and click Publish.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    match /studentProgress/{uid} {
+      allow read, create, update: if signedIn() && request.auth.uid == uid;
+      allow delete: if false;
+    }
+    match /academyComments/{commentId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.authorName is string
+        && request.resource.data.body is string
+        && request.resource.data.body.size() >= 2
+        && request.resource.data.body.size() <= 500;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow update: if false;
+    }
+  }
+}
+
+Note: This lets signed-in academy students read the community comments, save only their own progress, and delete only their own comments. It does not make the website live by itself; deploy the updated files after Netlify publishing is available.
