@@ -18,7 +18,7 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-export const DASHBOARD_URL = "/dashboard";
+export const DASHBOARD_URL = "/baffa-gaming-academy/dashboard.html";
 export const LOGIN_URL = "/";
 
 const FRIENDLY = {
