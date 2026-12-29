@@ -998,5 +998,5 @@ const games = [
     "title": "Calm Clouds",
     "category": "Creative & Casual",
     "status": "soon"
-  }
-];\nexport default games;\n
+  ];
+export default games;
