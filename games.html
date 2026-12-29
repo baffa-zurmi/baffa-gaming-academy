@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAFFA Academy | Game Hub</title>
+<link rel="stylesheet" href="./css/game-library.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">🎮 BAFFA <span>GAMING AND ACADEMY</span></div>
+  <p>LEARN • PLAY • GROW</p>
+  <a class="back" href="./dashboard.html">← Back to Dashboard</a>
+</header>
+<main>
+  <section class="hero">
+    <div><h1>Game Hub <em>200 games</em></h1><p>Choose a game, challenge your brain, or invite a friend to play.</p></div>
+    <div class="stats"><strong id="totalCount">200</strong><span>games in library</span></div>
+  </section>
+  <section class="tools">
+    <input id="searchBox" type="search" placeholder="🔎 Search games..." aria-label="Search games">
+    <select id="categoryFilter" aria-label="Filter category"><option value="All">All categories</option></select>
+    <select id="modeFilter" aria-label="Filter game status"><option value="All">All games</option><option value="ready">Playable now</option><option value="soon">Coming soon</option></select>
+  </section>
+  <section class="multiplayer">
+    <div><h2>👥 Multiplayer Corner</h2><p>Play together on one screen now, or use this section to plan online room games.</p></div>
+    <button id="openTtt">Play 2-player Tic-Tac-Toe</button>
+  </section>
+  <section id="gameArea" class="game-area hidden">
+    <div class="game-head"><h2>Tic-Tac-Toe</h2><button id="closeGame" class="secondary">Close</button></div>
+    <p id="gameStatus">Player X's turn</p>
+    <div id="board" class="board" role="grid" aria-label="Tic Tac Toe board"></div>
+    <button id="resetGame">New round</button>
+  </section>
+  <div class="section-head"><h2>Explore the library</h2><span id="shownCount">200 games</span></div>
+  <section id="gameGrid" class="grid"></section>
+  <p class="note">This starter hub includes 200 game listings. Tic-Tac-Toe is playable now; other titles are marked Coming soon until their individual game code is added. Online play across different devices needs Firebase Realtime Database room syncing.</p>
+</main>
+<footer>BAFFA GAMING AND ACADEMY · Learn • Play • Grow</footer>
+<script type="module" src="./js/game-library.js"></script>
+</body>
+</html>
