@@ -997,6 +997,7 @@ const games = [
   {
     "title": "Calm Clouds",
     "category": "Creative & Casual",
-    "status": "soon"
-  ];
+        "status": "soon"
+  }
+];
 export default games;
